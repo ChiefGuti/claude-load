@@ -1,0 +1,47 @@
+{
+  "model": "claude-opus-4-7",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/validate-prompt.sh" },
+          { "type": "command", "command": "$HOME/.claude/hooks/context-tracker.py" },
+          { "type": "command", "command": "$HOME/.claude/hooks/vault-inject.py" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/pre-tool-check.sh" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/log-bash.sh" }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/format-code.sh" },
+          { "type": "command", "command": "$HOME/.claude/hooks/security-scan.sh" },
+          { "type": "command", "command": "$HOME/.claude/hooks/dependency-check.sh" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/context-tracker.py" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+# Claude Code — Global Rules
+
+## File Safety
+
+- **NEVER delete files or directories without explicit confirmation from the user.**
+- This includes `rm`, `rm -rf`, `rmdir`, or any equivalent destructive command.
+- Always describe what will be deleted and wait for approval before proceeding.
+- This rule has no exceptions, even if asked to "clean up" or "reset" an environment.
+
+---
+
+## Project Taxonomy
+
+| Project | Purpose | Path |
+|---|---|---|
+| **<PROJECT_NAME>** | <SHORT_DESCRIPTION> | `<ABSOLUTE_PATH>` |
+| **<PROJECT_NAME>** | <SHORT_DESCRIPTION> | `<ABSOLUTE_PATH>` |
+
+Each project has its own `CLAUDE.md` with startup commands, architecture notes, and conventions. Read it when starting work on a project.
+
+---
+
+## Tech Stack
+
+| Layer | Tool | Notes |
+|---|---|---|
+| Python runtime | Python 3.x (Homebrew) | Default for all Python projects |
+| JS runtime | Node vXX via nvm | Vercel CLI, Prettier, npm globals |
+| UI — data apps | Streamlit / <YOUR_UI_FRAMEWORK> | <which projects> |
+| Charts | Plotly / <YOUR_CHART_LIB> | All projects |
+| Data layer (local) | SQLite / <YOUR_LOCAL_DB> | <which projects> |
+| Data layer (cloud) | <YOUR_CLOUD_DB> | <which projects> |
+| API framework | FastAPI / <YOUR_API_FRAMEWORK> | <which projects> |
+| Deployment | Vercel / <YOUR_PLATFORM> | <which projects> |
+| Formatter | black (Python), Prettier (JS/TS) | Auto-run via format-code.sh hook |
+
+---
+
+## Subagents Guide
+
+Agents live in `~/.claude/agents/`. Invoke with `/agent:<name>` or let Claude route automatically.
+
+### Code Review
+| Agent | When to use |
+|---|---|
+| `code-reviewer` | General PR or file review — style, logic, maintainability |
+| `clean-code-reviewer` | Focused on readability and simplicity |
+| `secure-reviewer` | Security-specific — hardcoded secrets, injection, auth |
+| `pr-review-security-reviewer` | Security pass on a full PR diff |
+| `pr-review-test-checker` | Test coverage and quality on a PR |
+| `pr-review-performance-analyzer` | N+1 queries, blocking I/O, memory leaks in a PR |
+
+### Debugging
+| Agent | When to use |
+|---|---|
+| `debugger` | Diagnose a bug from a stack trace or unexpected behavior |
+| `performance-optimizer` | Profile and optimize slow code paths |
+
+### Documentation
+| Agent | When to use |
+|---|---|
+| `documentation-writer` | Write or rewrite prose docs, READMEs |
+| `documentation-api-documenter` | Generate OpenAPI/docstring-level API docs |
+| `documentation-code-commentator` | Add inline comments to complex code |
+| `documentation-example-generator` | Usage examples for a function or module |
+
+### Implementation & Testing
+| Agent | When to use |
+|---|---|
+| `implementation-agent` | Implement a feature from a spec or issue |
+| `test-engineer` | Write unit and integration tests for existing code |
+| `data-scientist` | Data analysis, pandas wrangling, Plotly visualizations |
+
+### Infra & DevOps
+| Agent | When to use |
+|---|---|
+| `devops-automation-deployment-specialist` | Set up or troubleshoot deployments |
+| `devops-automation-incident-commander` | Coordinate response to a production incident |
+| `devops-automation-alert-analyzer` | Analyze logs or monitoring alerts |
+
+---
+
+## Skills & Commands
+
+| Command | What it does |
+|---|---|
+| `/commit` | Stage, write a conventional commit message, and commit |
+| `/wrap-up` | End-of-session summary — what changed, what's next |
+| `/optimize` | Profile and suggest optimizations for selected code |
+| `/pr` | Create a GitHub PR with structured description |
+| `/push-all` | Stage all changes, commit, and push to remote |
+| `/ultrathink <prompt>` | Force extended thinking on any prompt |
+| `/unit-test-expand` | Expand test coverage for a given module |
+| `/pr-review-review-pr` | Full PR review (routes to review subagents) |
+
+---
+
+## Memory Conventions
+
+- `~/.claude/projects/-Users-<YOUR_USERNAME>/memory/MEMORY.md` — index file
+- Update `user_profile.md` when role, stack, or projects change materially
+- Add a project memory file when a new project is onboarded
+- Always update `MEMORY.md` index after adding a new memory file
+
+---
+
+## Knowledge Vault
+
+Curated markdown knowledge base at `~/Documents/Obsidian/ClaudeVault/` (or your chosen path).
+
+| Folder | Purpose |
+|---|---|
+| `projects/` | One distilled note per project — mental model, conventions, pitfalls |
+| `meta/` | Cross-cutting: `stack.md`, `environment.md`, `decisions.md` |
+| `SETUP_GUIDE.md` | Top-to-bottom guide for replicating this environment |
+
+The `vault-inject.py` hook auto-injects matching project notes when cwd is inside a known project.
+Configure known projects in `~/.claude/projects.json`.
+
+---
+
+## Hook Configuration
+
+| Event | Hook | What it does |
+|---|---|---|
+| `UserPromptSubmit` | `validate-prompt.sh` | Blocks dangerous prompts; warns on unguarded production deploys |
+| `UserPromptSubmit` | `context-tracker.py` | Saves pre-request token count for delta tracking |
+| `UserPromptSubmit` | `vault-inject.py` | Injects matching vault note when cwd is inside a known project |
+| `PreToolUse(Bash)` | `pre-tool-check.sh` | Blocks destructive commands; logs WARN-tier to audit log |
+| `PostToolUse(Bash)` | `log-bash.sh` | Appends every executed command to `~/.claude/bash-commands.log` |
+| `PostToolUse(Write\|Edit)` | `format-code.sh` | Runs `black` on `.py`, `prettier` on JS/TS |
+| `PostToolUse(Write\|Edit)` | `security-scan.sh` | Warns (non-blocking) on hardcoded secrets and API keys |
+| `PostToolUse(Write\|Edit)` | `dependency-check.sh` | Runs `pip-audit`/`npm audit` when manifests are written |
+| `Stop` | `context-tracker.py` | Reports estimated token usage delta |
