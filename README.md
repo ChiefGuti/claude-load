@@ -5,8 +5,8 @@ A portable, production-quality Claude Code CLI environment. Clone it on any mach
 Everything here was built and battle-tested over multiple sessions: 18 specialized agents, 8 safety and quality hooks, 21 slash commands, a knowledge vault structure, and a shell configuration with a built-in cheat sheet.
 
 ```sh
-git clone https://github.com/<your-username>/claude-load ~/Documents/Projects/claude-load
-cd ~/Documents/Projects/claude-load
+git clone https://github.com/<your-username>/claude-load ~/Projects/claude-load
+cd ~/Projects/claude-load
 claude   # Claude reads CLAUDE.md and guides you through setup
 ```
 
@@ -19,6 +19,7 @@ claude   # Claude reads CLAUDE.md and guides you through setup
 | Subagents | 18 | `~/.claude/agents/` |
 | Hook scripts | 8 | `~/.claude/hooks/` |
 | Slash commands | 21 | `~/.claude/commands/` |
+| Skills | 4 | `~/.claude/skills/` (phone-check, before-after-board, public-copy-gate, cold-reader-panel) |
 | Config templates | 2 | customize → `~/.claude/` |
 | Shell snippet | 1 | append to `~/.zshrc` |
 
@@ -33,16 +34,13 @@ claude   # Claude reads CLAUDE.md and guides you through setup
 # Python 3.14
 brew install python@3.14
 
-# Node 22 via nvm
-brew install nvm
-nvm install 22 && nvm alias default 22
+# Node (Homebrew; the hooks need a current Node on PATH, no version manager required)
+brew install node
 
-# Claude Code CLI
-npm install -g @anthropic-ai/claude-code
+# Claude Code CLI: install it as the current Claude Code docs describe (use brew, not npm -g)
 
 # Formatters (used by format-code hook)
-pip3 install black
-npm install -g prettier
+brew install ruff prettier
 
 # Optional
 brew install --cask obsidian iterm2
@@ -64,8 +62,8 @@ claude --version    # 2.x+
 ### 1. Clone and open
 
 ```sh
-git clone https://github.com/<your-username>/claude-load ~/Documents/Projects/claude-load
-cd ~/Documents/Projects/claude-load
+git clone https://github.com/<your-username>/claude-load ~/Projects/claude-load
+cd ~/Projects/claude-load
 claude
 ```
 
@@ -178,6 +176,17 @@ which black prettier
 # 7. Smoke test
 claude --print "say hello"
 ```
+
+---
+
+## Plugins, status line and token meter (added 2026-11-15)
+
+The live setup this repo came from has moved past the original install:
+- **Plugins** enabled in `settings.json` under `enabledPlugins` (for example superpowers, vercel, github, figma, playwright, frontend-design, skill-creator). Install the ones you want with `/plugin`.
+- **Skills** live in `skills/` and install to `~/.claude/skills/` (`cp -R skills/* ~/.claude/skills/`). They are the web-review skills: `phone-check` (390 px render check), `before-after-board` (screenshots at 1440 and 390, light and dark, as one board), `public-copy-gate` (agent notes, private strings and broken links on rendered pages), `cold-reader-panel` (persona readers over the rendered text).
+- **Status line + `ccq`**: the status line script feeds the real rate-limit numbers to the `ccq` token meter; `settings.json.template` now carries the `statusLine`, `enabledPlugins`, `enableWorkflows` and `effortLevel` keys (the status line script itself is machine-specific and not in this repo). `ccq` itself lives in its own repo.
+
+Keep `config/settings.json.template` in step with your live `~/.claude/settings.json` (remove secrets and machine paths before copying keys over).
 
 ---
 
@@ -371,8 +380,8 @@ When you improve a hook, add an agent, or refine a slash command:
 
 To onboard a new machine:
 ```sh
-git clone https://github.com/<your-username>/claude-load ~/Documents/Projects/claude-load
-cd ~/Documents/Projects/claude-load && claude
+git clone https://github.com/<your-username>/claude-load ~/Projects/claude-load
+cd ~/Projects/claude-load && claude
 ```
 
 Claude reads `CLAUDE.md`, knows it's a setup repo, and walks you through everything.

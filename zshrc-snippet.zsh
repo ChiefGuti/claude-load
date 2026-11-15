@@ -1,5 +1,5 @@
 # ── claude-load: zshrc snippet ──────────────────────────────────────────────
-# Paste these into your ~/.zshrc after oh-my-zsh and nvm initialization.
+# Paste these into your ~/.zshrc after oh-my-zsh initialization (nvm is optional).
 # Replace <YOUR_PROJECT_*> with your actual project names and paths.
 # Then run: source ~/.zshrc
 
@@ -12,16 +12,16 @@ export NVM_DIR="$HOME/.nvm"
 export GITHUB_TOKEN=$(cat ~/.github/token 2>/dev/null)
 
 # ── Project jump aliases — customize these ──────────────────────────────────
-alias proj="cd $HOME/Documents/Projects"
-# alias <YOUR_ALIAS>="cd $HOME/Documents/Projects/<YOUR_PROJECT>"
-# alias <YOUR_ALIAS>="cd $HOME/Documents/Projects/<YOUR_PROJECT>"
+alias proj="cd $HOME/Projects"
+# alias <YOUR_ALIAS>="cd $HOME/Projects/<YOUR_PROJECT>"
+# alias <YOUR_ALIAS>="cd $HOME/Projects/<YOUR_PROJECT>"
 
 # ── Knowledge vault ──────────────────────────────────────────────────────────
 alias vault="open -a Obsidian $HOME/Documents/Obsidian/ClaudeVault"
 alias vaultcd="cd $HOME/Documents/Obsidian/ClaudeVault"
 
 # ── claude-load repo ─────────────────────────────────────────────────────────
-alias claudeload="cd $HOME/Documents/Projects/claude-load"
+alias claudeload="cd $HOME/Projects/claude-load"
 
 # ── File & directory ─────────────────────────────────────────────────────────
 alias ll="ls -lah"
@@ -70,9 +70,9 @@ cheat() {
   printf "\n  ${b}${c}CHEAT SHEET${r}  ${d}— type 'cheat' anytime${r}\n"
 
   _cs "Shell — projects"
-  _cl "proj"              "cd ~/Documents/Projects"
+  _cl "proj"              "cd ~/Projects"
   _cl "vault / vaultcd"   "open Obsidian vault / cd into it"
-  _cl "claudeload"        "cd ~/Documents/Projects/claude-load"
+  _cl "claudeload"        "cd ~/Projects/claude-load"
   _cl "runapp [file]"     "activate venv + streamlit run app.py"
   _cl "runapi [module]"   "activate venv + uvicorn api.main:app --reload"
   _cl "activate"          "source venv/bin/activate"

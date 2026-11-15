@@ -39,7 +39,7 @@ alias activate="source venv/bin/activate"
 | `~/.claude/hooks/` | Shell/Python scripts that fire on Claude Code events |
 | `~/.claude/projects/-Users-$USER/memory/` | Persistent memory (auto-created by Claude Code) |
 | `~/.github/token` | GitHub personal access token (chmod 600) |
-| `~/Documents/Projects/` | Main project repos |
+| `~/Projects/` | Main project repos |
 | `~/Documents/Obsidian/ClaudeVault/` | Knowledge vault (optional) |
 
 ---

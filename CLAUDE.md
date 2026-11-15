@@ -13,6 +13,7 @@ Your job: guide the user step by step through the installation. Ask before each 
 | `agents/` | 18 specialized Claude subagents (code review, debug, docs, devops) |
 | `hooks/` | 8 hook scripts that run on Claude Code events (safety, formatting, logging) |
 | `commands/` | 21 slash commands (`/commit`, `/pr`, `/wrap-up`, etc.) |
+| `skills/` | 4 web-review skills (phone-check, before-after-board, public-copy-gate, cold-reader-panel) |
 | `config/CLAUDE.md.template` | Global rules template — customize with your projects |
 | `config/settings.json.template` | Hook wiring template — substitute `$HOME` with your actual path |
 | `vault/` | Knowledge base structure: meta notes + project note template |
@@ -51,6 +52,7 @@ chmod +x ~/.claude/hooks/*.sh ~/.claude/hooks/*.py
 ```sh
 mkdir -p ~/.claude/commands
 cp commands/*.md ~/.claude/commands/
+cp -R skills/* ~/.claude/skills/
 ```
 
 ### Step 5 — Configure settings.json
